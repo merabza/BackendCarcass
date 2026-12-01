@@ -4,7 +4,7 @@
     <ManagePackageVersionsCentrally>true</ManagePackageVersionsCentrally>
   </PropertyGroup>
   <ItemGroup>
-    <PackageVersion Include="BackendCarcassShared.Contracts" Version="1.0.9830.37738" />
+    <PackageVersion Include="BackendCarcassShared.Contracts" Version="1.0.9831.30285" />
     <PackageVersion Include="FluentValidation" Version="12.2.0" />
     <PackageVersion Include="MailKit" Version="4.18.2" />
     <PackageVersion Include="Microsoft.AspNetCore.Authentication.JwtBearer" Version="11.0.0" />
@@ -27,7 +27,7 @@
     <PackageVersion Include="SystemTools.Domain.Abstractions" Version="1.0.9830.30861" />
     <PackageVersion Include="SystemTools.RepositoriesShared" Version="1.0.9830.30861" />
     <PackageVersion Include="SystemTools.SharedKernel" Version="1.0.9830.30861" />
-    <PackageVersion Include="WebSystemTools.WebApi.Abstractions" Version="1.0.9830.38009" />
+    <PackageVersion Include="WebSystemTools.WebApi.Abstractions" Version="1.0.9831.30553" />
     <PackageVersion Include="xunit" Version="2.9.3" />
     <PackageVersion Include="xunit.runner.visualstudio" Version="4.0.1" />
   </ItemGroup>
