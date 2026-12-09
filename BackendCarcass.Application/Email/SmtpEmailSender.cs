@@ -1,6 +1,7 @@
 using System;
 using System.Threading;
 using System.Threading.Tasks;
+using MailKit;
 using MailKit.Net.Smtp;
 using MailKit.Security;
 using Microsoft.Extensions.Logging;
@@ -54,7 +55,7 @@ public sealed class SmtpEmailSender : IEmailSender
                 cancellationToken);
         }
 
-        string serverResponse = await client.SendAsync(message, cancellationToken);
+        string serverResponse = (await client.SendAsync(message, cancellationToken)).ResponseText;
         //სერვერმა წერილი უკვე მიიღო, ამიტომ ეს კავშირის დახურვამდე იწერება. პასუხში ჩვეულებრივ წერილის ნომერია
         //სერვერის რიგში, რომლითაც მისი შემდგომი ბედი სერვერის ლოგში მოიძებნება
         if (_logger.IsEnabled(LogLevel.Information))
