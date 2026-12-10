@@ -2,10 +2,6 @@
 
     <ItemGroup>
         <ProjectReference Include="..\BackendCarcass.Domain\BackendCarcass.Domain.csproj" />
-        <ProjectReference Include="..\..\BackendCarcassShared\BackendCarcassShared.Contracts\BackendCarcassShared.Contracts.csproj" />
-        <ProjectReference Include="..\..\SystemTools\SystemTools.Application.Abstractions\SystemTools.Application.Abstractions.csproj" />
-        <ProjectReference Include="..\..\SystemTools\SystemTools.Domain.Abstractions\SystemTools.Domain.Abstractions.csproj" />
-        <ProjectReference Include="..\..\SystemTools\SystemTools.SharedKernel\SystemTools.SharedKernel.csproj" />
     </ItemGroup>
 
     <ItemGroup>
@@ -13,6 +9,7 @@
     </ItemGroup>
 
     <ItemGroup>
+        <PackageReference Include="BackendCarcassShared.Contracts" />
         <PackageReference Include="MailKit" />
         <!--MailKit-ის ტრანზიტული System.Security.Cryptography.Pkcs 10.0.0 ცნობილ სისუსტეს შეიცავს, ამიტომ პირდაპირ უფრო ახალი ვერსია-->
         <PackageReference Include="Microsoft.AspNetCore.Authentication.JwtBearer" />
@@ -21,6 +18,9 @@
         <PackageReference Include="Microsoft.Bcl.Cryptography" />
         <PackageReference Include="Microsoft.EntityFrameworkCore.Relational" />
         <PackageReference Include="System.IdentityModel.Tokens.Jwt" />
+        <PackageReference Include="SystemTools.Application.Abstractions" />
+        <PackageReference Include="SystemTools.Domain.Abstractions" />
+        <PackageReference Include="SystemTools.SharedKernel" />
     </ItemGroup>
 
 </Project>
