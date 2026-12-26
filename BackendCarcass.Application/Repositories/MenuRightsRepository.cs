@@ -125,11 +125,17 @@ public sealed class MenuRightsRepository : IMenuRightsRepository
         int roleDtId = await DataTypeIdByKey(_databaseAbstraction.GetTableName<Role>(), cancellationToken);
         int userDtId = await DataTypeIdByKey(_databaseAbstraction.GetTableName<User>(), cancellationToken);
 
-        return from m in _carcassContext.Menu
+        // One row per item, whichever number of the user's roles grants it or its group
+        IQueryable<int> menIdsDist = (from m in _carcassContext.Menu
             join mg in _carcassContext.MenuGroups on m.MenGroupId equals mg.MengId
             //join f in CarcassContext.Forms on m.MenFormId equals f.FrmId
             join pccMg in ManyToManyJoinsPcc(userDtId, userName, roleDtId, menuGroupsDtId) on mg.MengKey equals pccMg
             join pccM in ManyToManyJoinsPcc(userDtId, userName, roleDtId, menuDtId) on m.MenKey equals pccM
+            select m.MenId).Distinct();
+
+        return from menId in menIdsDist
+            join m in _carcassContext.Menu on menId equals m.MenId
+            join mg in _carcassContext.MenuGroups on m.MenGroupId equals mg.MengId
             orderby mg.SortId, m.SortId
             select new MenuItmModel(m.MenId, m.MenKey, m.MenLinkKey, m.MenName, m.MenValue, m.MenGroupId, m.SortId,
                 m.MenIconName);
